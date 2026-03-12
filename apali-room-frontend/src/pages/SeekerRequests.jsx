@@ -40,8 +40,8 @@ function SeekerRequests() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">My Sent Requests</h1>
+    <div className="max-w-4xl mx-auto p-6 text-gray-900">
+      <h1 className="text-3xl font-bold mb-6 text-white">My Sent Requests</h1>
 
       {requests.map(req => (
         <div key={req._id} className="p-5 bg-white border rounded-lg shadow mb-4">
@@ -68,10 +68,10 @@ function SeekerRequests() {
                 toast.error("Cancel failed");
               }
             }}
-            className={`mt-3 px-4 py-2 rounded text-white ${
+            className={`mt-3 px-4 py-2 rounded  text-white ${
               req.status !== "PENDING"
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-orange-600"
+                : "bg-orange-600 cursor-pointer"
             }`}
           >
             Cancel Request

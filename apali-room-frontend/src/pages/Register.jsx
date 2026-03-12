@@ -50,54 +50,83 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4 py-6">
-      <div className="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden grid md:grid-cols-2">
-        <div className="hidden md:flex flex-col justify-center bg-blue-600 text-white p-10">
-          <h2 className="text-3xl font-bold mb-4">Welcome 👋</h2>
-          <p className="text-blue-100 text-sm leading-relaxed">
-            Create your account and start your journey with us. Simple, fast and
-            secure registration experience.
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-amber-50 via-white to-sky-50 px-4 py-10 text-gray-900">
+      <div className="w-full max-w-5xl bg-white rounded-3xl shadow-xl grid md:grid-cols-2 overflow-hidden">
+        {/* LEFT PANEL */}
+        <div className="hidden md:flex flex-col justify-center bg-slate-900 text-white p-10">
+          <p className="text-xs uppercase tracking-widest text-slate-400">
+            Room Booking
           </p>
+
+          <h2 className="text-3xl font-bold mt-2 mb-4">Create your account</h2>
+
+          <p className="text-slate-300 text-sm leading-relaxed">
+            Join a trusted network for verified rooms. Manage listings, connect
+            with seekers, and track requests in one place.
+          </p>
+
+          <div className="mt-6 flex items-center gap-2 text-xs text-slate-300">
+            <span className="h-2 w-2 bg-green-400 rounded-full"></span>
+            Secure signup and quick setup
+          </div>
         </div>
 
+        {/* FORM */}
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="p-8 sm:p-10 space-y-4"
         >
-          <h1 className="text-2xl font-bold text-gray-800">Create Account</h1>
-          <p className="text-sm text-gray-500">Fill in the details below</p>
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">
+              Create Account
+            </h1>
+
+            <p className="text-sm text-gray-500">Fill in your details</p>
+          </div>
 
           {error && <p className="text-red-500 text-sm">{error}</p>}
 
+          {/* Full Name */}
           <div>
             <input
               {...register("fullName", {required: "Full name is required"})}
               placeholder="Full Name"
-              className="input"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
             />
             {errors.fullName && (
-              <p className="error">{errors.fullName.message}</p>
+              <p className="text-red-500 text-xs mt-1">
+                {errors.fullName.message}
+              </p>
             )}
           </div>
 
+          {/* Email */}
           <div>
             <input
+              type="email"
               {...register("email", {required: "Email is required"})}
               placeholder="Email"
-              className="input"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
             />
-            {errors.email && <p className="error">{errors.email.message}</p>}
+            {errors.email && (
+              <p className="text-red-500 text-xs mt-1">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
+          {/* Phone */}
           <input
+            type="tel"
             {...register("phone", {required: "Phone is required"})}
             placeholder="Phone"
-            className="input"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
           />
 
+          {/* Gender */}
           <select
             {...register("gender", {required: "Gender is required"})}
-            className="input"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
           >
             <option value="">Select Gender</option>
             <option value="MALE">Male</option>
@@ -105,9 +134,10 @@ const Register = () => {
             <option value="OTHER">Other</option>
           </select>
 
+          {/* Role */}
           <select
             {...register("roleName", {required: "Role is required"})}
-            className="input"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
           >
             <option value="">Select Role</option>
             <option value="ROOM_SEEKER">Room Seeker</option>
@@ -115,22 +145,27 @@ const Register = () => {
             <option value="STUDENT">Student</option>
           </select>
 
+          {/* Avatar Upload */}
           <div>
-            <label className="text-xs text-gray-500">Avatar</label>
+            <label className="text-xs font-semibold text-gray-500 uppercase">
+              Avatar
+            </label>
+
             <input
               type="file"
               accept="image/*"
               {...register("avatar")}
-              className="block w-full text-sm mt-1"
+              className="w-full mt-1 text-sm border border-gray-300 rounded-lg p-2 cursor-pointer"
             />
           </div>
 
+          {/* Password */}
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
               {...register("password", {required: "Password is required"})}
               placeholder="Password"
-              className="input pr-10"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm pr-10 focus:ring-2 focus:ring-slate-900 outline-none"
             />
 
             <button
@@ -140,56 +175,39 @@ const Register = () => {
             >
               <img
                 src={showPassword ? view : hide}
-                alt="toggle password"
+                alt="toggle"
                 className="h-5 w-5 opacity-70 hover:opacity-100"
               />
             </button>
 
             {errors.password && (
-              <p className="error">{errors.password.message}</p>
+              <p className="text-red-500 text-xs mt-1">
+                {errors.password.message}
+              </p>
             )}
           </div>
 
+          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-medium transition"
+            className="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-lg font-semibold transition"
           >
             {loading ? "Creating Account..." : "Sign Up"}
           </button>
 
+          {/* Login */}
           <p className="text-sm text-center text-gray-500">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="text-blue-600 hover:underline"
+              className="text-slate-900 font-medium hover:underline"
             >
               Login
             </Link>
           </p>
         </form>
       </div>
-
-      <style>
-        {`
-          .input {
-            width: 100%;
-            padding: 0.65rem;
-            border-radius: 0.5rem;
-            border: 1px solid #e5e7eb;
-            outline: none;
-          }
-          .input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 1px #2563eb;
-          }
-          .error {
-            color: #ef4444;
-            font-size: 0.75rem;
-            margin-top: 0.25rem;
-          }
-        `}
-      </style>
     </div>
   );
 };

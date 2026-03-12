@@ -19,7 +19,7 @@ const InterestFormModal = ({roomId, onClose}) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center text-gray-900">
       <div className="bg-white p-6 rounded-md w-full max-w-sm">
         <textarea
           className="w-full border p-2 rounded"
