@@ -12,10 +12,10 @@ const Logout = ({onLogout}) => {
 
   return (
     <button
-      className="bg-red-500 px-4 py-2 rounded-xl hover:bg-red-600 transition"
+      className="rounded-xl border border-rose-300/30 bg-rose-500/20 px-4 py-2 text-sm font-semibold text-rose-100 transition hover:bg-rose-500/40"
       onClick={handleLogout}
     >
-      Logout
+      <span className="text-white font-bold ">Logout</span>
     </button>
   );
 };

@@ -4,11 +4,17 @@ import api from "../api/axios";
 import Logout from "./Logout";
 import Profile from "./Profile";
 
+const navLinks = [
+  {to: "/", label: "Home"},
+  {to: "/rooms", label: "Rooms"},
+  {to: "/about", label: "About"},
+  {to: "/services", label: "Services"},
+];
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showRequests, setShowRequests] = useState(false);
   const [user, setUser] = useState(null);
-
   const location = useLocation();
 
   useEffect(() => {
@@ -32,39 +38,58 @@ const Navbar = () => {
     setShowRequests(false);
   }, [location.pathname]);
 
+  const linkClass = (to) =>
+    `text-sm font-semibold transition ${
+      location.pathname === to ? "text-amber-300" : "text-slate-200 hover:text-white"
+    }`;
+
   return (
-    <nav className="bg-gray-900 text-white sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-slate-900/75 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           to="/"
-          className="text-2xl font-bold"
+          className="flex items-center gap-3"
         >
-          Apali Room
+          <span className="grid size-9 place-items-center rounded-xl bg-amber-500 text-slate-950">
+            AR
+          </span>
+          <div>
+            <p className="text-lg font-bold leading-tight text-white">ApaliRoom</p>
+            <p className="text-xs text-slate-300">Room Discovery Platform</p>
+          </div>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6">
-          <Link to="/">Home</Link>
-          <Link to="/rooms">Rooms</Link>
-
-          {user && <Link to="/create-vacancy">Create Vacancy</Link>}
+        <div className="hidden items-center gap-7 md:flex">
+          {navLinks.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={linkClass(item.to)}
+            >
+              {item.label}
+            </Link>
+          ))}
 
           {user && (
             <div className="relative">
-              <button onClick={() => setShowRequests(!showRequests)}>
-                Requests ▼
+              <button
+                onClick={() => setShowRequests((prev) => !prev)}
+                className="rounded-lg border border-white/15 px-3 py-2 text-sm font-semibold text-slate-100 transition hover:border-white/35 hover:bg-white/5"
+              >
+                Requests
               </button>
 
               {showRequests && (
-                <div className="absolute right-0 mt-2 bg-gray-800 rounded w-44">
+                <div className="surface-panel absolute right-0 mt-2 w-52 rounded-xl p-2 text-sm">
                   <Link
                     to="/requests"
-                    className="block px-4 py-2 hover:bg-gray-700"
+                    className="block rounded-lg px-3 py-2 text-slate-100 transition hover:bg-white/10"
                   >
                     Received Requests
                   </Link>
                   <Link
                     to="/my-requests"
-                    className="block px-4 py-2 hover:bg-gray-700"
+                    className="mt-1 block rounded-lg px-3 py-2 text-slate-100 transition hover:bg-white/10"
                   >
                     Sent Requests
                   </Link>
@@ -73,72 +98,85 @@ const Navbar = () => {
             </div>
           )}
 
-          <Link to="/about">About</Link>
-          <Link to="/services">Services</Link>
+          {user ? (
+            <Link
+              to="/create-vacancy"
+              className="theme-btn theme-btn-secondary"
+            >
+              Post Vacancy
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="theme-btn theme-btn-primary"
+            >
+              Get Started
+            </Link>
+          )}
 
           {user && <Profile />}
           {user && <Logout onLogout={() => setUser(null)} />}
         </div>
 
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-2xl"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="grid size-10 place-items-center rounded-lg border border-white/20 text-white md:hidden"
+          aria-label="Open menu"
         >
-          ☰
+          <span className="block h-0.5 w-5 bg-white"></span>
+          <span className="block h-0.5 w-5 bg-white"></span>
+          <span className="block h-0.5 w-5 bg-white"></span>
         </button>
       </div>
+
       {menuOpen && (
-        <div className="md:hidden bg-gray-800 px-4 pb-4 space-y-3">
-          <Link
-            to="/"
-            className="block"
-          >
-            Home
-          </Link>
-          <Link
-            to="/rooms"
-            className="block"
-          >
-            Rooms
-          </Link>
-
-          {user && (
-            <>
+        <div className="surface-panel mx-4 mb-4 rounded-2xl p-4 md:hidden">
+          <div className="space-y-2">
+            {navLinks.map((item) => (
               <Link
-                to="/requests"
-                className="block"
+                key={item.to}
+                to={item.to}
+                className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
               >
-                Received Requests
+                {item.label}
               </Link>
-              <Link
-                to="/my-requests"
-                className="block"
-              >
-                Sent Requests
-              </Link>
-              <Link
-                to="/create-vacancy"
-                className="block"
-              >
-                Create Vacancy
-              </Link>
-            </>
-          )}
+            ))}
 
-          <Link
-            to="/about"
-            className="block"
-          >
-            About
-          </Link>
-          <Link
-            to="/services"
-            className="block"
-          >
-            Services
-          </Link>
+            {user && (
+              <>
+                <Link
+                  to="/requests"
+                  className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                >
+                  Received Requests
+                </Link>
+                <Link
+                  to="/my-requests"
+                  className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                >
+                  Sent Requests
+                </Link>
+                <Link
+                  to="/create-vacancy"
+                  className="theme-btn theme-btn-secondary w-full"
+                >
+                  Post Vacancy
+                </Link>
+                <div className="pt-2">
+                  <Logout onLogout={() => setUser(null)} />
+                </div>
+              </>
+            )}
 
-          {user && <Logout onLogout={() => setUser(null)} />}
+            {!user && (
+              <Link
+                to="/login"
+                className="theme-btn theme-btn-primary mt-2 w-full"
+              >
+                Login
+              </Link>
+            )}
+          </div>
         </div>
       )}
     </nav>

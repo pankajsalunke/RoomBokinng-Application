@@ -63,7 +63,7 @@ const Vacancy = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto bg-white p-6 shadow-lg rounded mt-10">
+    <div className="max-w-3xl mx-auto bg-white p-6 shadow-lg rounded mt-10 text-gray-950">
       <h1 className="text-3xl font-bold mb-6 text-gray-800">
         Create Room Vacancy
       </h1>

@@ -1,41 +1,44 @@
+const values = [
+  {
+    title: "Clarity First",
+    text: "Listings include practical details so users can decide quickly with confidence.",
+  },
+  {
+    title: "Trusted Connections",
+    text: "A request-based flow helps seekers and owners engage more seriously from day one.",
+  },
+  {
+    title: "Faster Outcomes",
+    text: "Our design reduces friction and helps users move from search to confirmation faster.",
+  },
+];
 
 const About = () => {
   return (
-    <div className="bg-gray-50 min-h-screen">
-     
-      <div className="bg-slate-600 text-white py-16">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            About Apali Room
-          </h1>
-          <p className="text-gray-300 max-w-3xl mx-auto">
-            Apali Room is a platform that helps people find rooms, PGs, hostels,
-            and flats easily while connecting owners with genuine seekers.
-          </p>
-        </div>
-      </div>
+    <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
+      <section className="section-reveal surface-panel overflow-hidden rounded-3xl p-8 sm:p-12">
+        <p className="theme-pill !border-teal-300/40 !bg-teal-500/15 !text-teal-100">About ApaliRoom</p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-bold text-white sm:text-5xl">
+          A room platform focused on real user decisions
+        </h1>
+        <p className="mt-6 max-w-3xl text-base leading-8 text-slate-200">
+          ApaliRoom is built to simplify room hunting and vacancy management through a clean
+          experience, trustworthy listing flow, and direct communication between seekers and owners.
+        </p>
+      </section>
 
-     
-      <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10">
-        <div>
-          <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
-          <p className="text-gray-700 leading-relaxed">
-            Our mission is to simplify the room-hunting process by providing a
-            secure, transparent, and user-friendly platform where seekers and
-            owners can connect directly without hassle.
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-2xl font-bold mb-4">Why Apali Room?</h2>
-          <ul className="space-y-3 text-gray-700">
-            <li>✔ Easy room search by city and type</li>
-            <li>✔ Direct connection between owner and seeker</li>
-            <li>✔ Secure login & verified users</li>
-            <li>✔ Request-based booking system</li>
-          </ul>
-        </div>
-      </div>
+      <section className="mt-10 grid gap-6 md:grid-cols-3">
+        {values.map((value, index) => (
+          <article
+            key={value.title}
+            className="section-reveal surface-panel rounded-2xl p-6"
+            style={{animationDelay: `${(index + 1) * 0.12}s`}}
+          >
+            <h2 className="text-xl font-bold text-white">{value.title}</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-200">{value.text}</p>
+          </article>
+        ))}
+      </section>
     </div>
   );
 };

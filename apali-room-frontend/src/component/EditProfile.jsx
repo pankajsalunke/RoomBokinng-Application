@@ -82,7 +82,6 @@ const EditProfile = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-4"
       >
-       
         <div className="flex items-center gap-4">
           <img
             src={preview || "/avatar-placeholder.png"}
@@ -97,7 +96,6 @@ const EditProfile = () => {
           />
         </div>
 
-      
         <input
           {...register("fullName", {required: "Full name is required"})}
           placeholder="Full Name"
@@ -107,14 +105,12 @@ const EditProfile = () => {
           <p className="text-red-500">{errors.fullName.message}</p>
         )}
 
-       
         <input
           {...register("phone")}
           placeholder="Phone"
           className="w-full border p-2 rounded"
         />
 
-        
         <select
           {...register("gender")}
           className="w-full border p-2 rounded"
@@ -125,7 +121,6 @@ const EditProfile = () => {
           <option value="OTHER">Other</option>
         </select>
 
-      
         <div className="flex gap-4">
           <button
             type="submit"

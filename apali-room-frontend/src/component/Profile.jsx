@@ -3,36 +3,39 @@ import {useNavigate} from "react-router-dom";
 import api from "../api/axios";
 
 const Profile = () => {
-  const [user, setUser] = useState(null);
+  const [avatar, setAvatar] = useState("");
+  const navigate = useNavigate();
+
   useEffect(() => {
     const loadProfile = async () => {
       try {
         const userRes = await api.get("/user/dash");
-
-        setUser(userRes.data.avatar);
+        setAvatar(userRes.data?.avatar || "");
       } catch (error) {
-        console.error(error);
+        setAvatar("");
       }
     };
 
     loadProfile();
   }, []);
-  const navigate = useNavigate();
-  const handleClik = () => {
-    navigate("/profile");
-  };
+
   return (
-    <div
-      onClick={handleClik}
-      className="relative  overflow-hidden bg-blue-300 rounded-full"
+    <button
+      onClick={() => navigate("/profile")}
+      className="grid size-10 place-items-center overflow-hidden rounded-full border border-white/20 bg-slate-700/60 transition hover:border-amber-300/50"
+      aria-label="Open profile"
+      type="button"
     >
-      <img
-        src={user}
-        alt="User Avatar"
-        className=" rounded-full size-10 object-cover border-2 border-blue-500"
-      />
-     
-    </div>
+      {avatar ? (
+        <img
+          src={avatar}
+          alt="User Avatar"
+          className="size-10 rounded-full object-cover"
+        />
+      ) : (
+        <span className="text-xs font-bold text-slate-100">ME</span>
+      )}
+    </button>
   );
 };
 
