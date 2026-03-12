@@ -81,7 +81,7 @@ const Rooms = () => {
             : "Available Rooms"}
         </h1>
 
-        {/* Sort Dropdown (label removed) */}
+        
         <select
           value={sortOption}
           onChange={(e) => {

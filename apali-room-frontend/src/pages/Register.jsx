@@ -52,7 +52,6 @@ const Register = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-amber-50 via-white to-sky-50 px-4 py-10 text-gray-900">
       <div className="w-full max-w-5xl bg-white rounded-3xl shadow-xl grid md:grid-cols-2 overflow-hidden">
-        {/* LEFT PANEL */}
         <div className="hidden md:flex flex-col justify-center bg-slate-900 text-white p-10">
           <p className="text-xs uppercase tracking-widest text-slate-400">
             Room Booking
@@ -71,7 +70,6 @@ const Register = () => {
           </div>
         </div>
 
-        {/* FORM */}
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="p-8 sm:p-10 space-y-4"
@@ -86,7 +84,6 @@ const Register = () => {
 
           {error && <p className="text-red-500 text-sm">{error}</p>}
 
-          {/* Full Name */}
           <div>
             <input
               {...register("fullName", {required: "Full name is required"})}
@@ -100,7 +97,6 @@ const Register = () => {
             )}
           </div>
 
-          {/* Email */}
           <div>
             <input
               type="email"
@@ -115,7 +111,6 @@ const Register = () => {
             )}
           </div>
 
-          {/* Phone */}
           <input
             type="tel"
             {...register("phone", {required: "Phone is required"})}
@@ -123,7 +118,6 @@ const Register = () => {
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
           />
 
-          {/* Gender */}
           <select
             {...register("gender", {required: "Gender is required"})}
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
@@ -134,7 +128,6 @@ const Register = () => {
             <option value="OTHER">Other</option>
           </select>
 
-          {/* Role */}
           <select
             {...register("roleName", {required: "Role is required"})}
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none"
@@ -145,7 +138,6 @@ const Register = () => {
             <option value="STUDENT">Student</option>
           </select>
 
-          {/* Avatar Upload */}
           <div>
             <label className="text-xs font-semibold text-gray-500 uppercase">
               Avatar
@@ -159,7 +151,6 @@ const Register = () => {
             />
           </div>
 
-          {/* Password */}
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
@@ -187,7 +178,6 @@ const Register = () => {
             )}
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
@@ -196,7 +186,6 @@ const Register = () => {
             {loading ? "Creating Account..." : "Sign Up"}
           </button>
 
-          {/* Login */}
           <p className="text-sm text-center text-gray-500">
             Already have an account?{" "}
             <Link
