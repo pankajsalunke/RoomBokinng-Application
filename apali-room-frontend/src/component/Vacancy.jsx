@@ -28,7 +28,6 @@ const Vacancy = () => {
 
       const formData = new FormData();
 
-      
       formData.append("title", data.title);
       formData.append("description", data.description);
       formData.append("city", data.city);
@@ -44,7 +43,6 @@ const Vacancy = () => {
       formData.append("coupleFriendly", data.coupleFriendly === "true");
       formData.append("isActive", true);
 
-      
       files.forEach((file) => {
         formData.append("images", file);
       });
@@ -63,7 +61,7 @@ const Vacancy = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto bg-white p-6 shadow-lg rounded mt-10 text-gray-950">
+    <div className="max-w-3xl mx-auto bg-white p-6  shadow-lg rounded mt-10 mb-4 text-gray-950">
       <h1 className="text-3xl font-bold mb-6 text-gray-800">
         Create Room Vacancy
       </h1>
